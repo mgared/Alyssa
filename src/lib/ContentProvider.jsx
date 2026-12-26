@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api } from './api'
+import { api, initialContent } from './api'
 import { ContentContext } from './content'
-import { defaultContent } from '../data/site'
 
 export default function ContentProvider({ children }) {
-  const [state, setState] = useState({ projects: [], content: defaultContent, loading: true, error: null })
+  const [state, setState] = useState({ projects: [], content: initialContent, loading: true, error: null })
 
   const reload = useCallback(async () => {
     try {

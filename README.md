@@ -31,6 +31,12 @@ Alyssa edits the portfolio, home slideshow, About page and contact details herse
 | `/brand` | Unlisted logo and palette preview |
 | `/admin` | Sign-in and content editor for Alyssa |
 
+## Launch switch
+
+Until launch, visitors see a "coming soon" page with the logo, email and Instagram. Alyssa still sees and edits the full site: she signs in at `/admin`, then **View site** shows everything, with a bar saying only she can see it.
+
+To go live, set `launched` to `true` in `src/data/site.js` and push. Local development (`npm run dev`) and the preview build always show the full site.
+
 ## Deploying
 
 Works on Netlify (`public/_redirects`) or Vercel (`vercel.json`). Both are already set up for client-side routing.

@@ -2,7 +2,7 @@
 
 The `/admin` page lets Alyssa sign in and manage the portfolio, home slideshow, About page and contact details. Logins, photos and content are stored in [Supabase](https://supabase.com), which has a free plan that covers a site this size.
 
-Until steps 1–6 are done, `/admin` runs in **demo mode**: any email and password signs in, and nothing is saved.
+Until steps 1–6 are done, a deployed site's `/admin` is locked with an "Admin not connected" message. Demo mode (any email and password signs in, nothing is saved) only runs in local development and the preview build.
 
 ## 1. Create the project
 

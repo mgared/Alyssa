@@ -25,8 +25,8 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
-            echo "::warning::SUPABASE_URL or SUPABASE_KEY secret is not set, so nothing was pinged."
-            exit 0
+            echo "::error::Add the SUPABASE_URL and SUPABASE_KEY repository secrets. Until then nothing keeps the project awake."
+            exit 1
           fi
           : > response.txt
           status=$(curl -sS -o response.txt -w '%{http_code}' --max-time 60 \

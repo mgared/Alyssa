@@ -17,13 +17,27 @@ export const arrivedFromPasswordReset = /[#&]type=recovery\b/.test(window.locati
 
 const supabase = url && key ? createClient(url, key) : null
 
-export const isDemo = !supabase
+// Demo mode (fake login, placeholder content) is only for local development
+// and the single-file preview. A real deploy without Supabase settings gets a
+// locked admin page instead, so it can never show the fake login.
+const demoAllowed = Boolean(import.meta.env.DEV || import.meta.env.VITE_PREVIEW)
+
+export const isDemo = !supabase && demoAllowed
+export const isUnconfigured = !supabase && !demoAllowed
 
 const BUCKET = 'portfolio'
 const CONTENT_KEYS = Object.keys(defaultContent)
 
+// With a real backend, only the contact details have defaults: the slideshow
+// and bio stay empty until Alyssa adds her own, rather than showing samples.
+const liveDefaults = {
+  ...defaultContent,
+  hero: { images: [] },
+  about: { photo: '', paragraphs: [] },
+}
+
 const withDefaults = (rows) => {
-  const content = structuredClone(defaultContent)
+  const content = structuredClone(liveDefaults)
   for (const { key, value } of rows) {
     if (CONTENT_KEYS.includes(key)) content[key] = { ...content[key], ...value }
   }
@@ -247,4 +261,22 @@ const demoApi = {
   async updatePassword() {},
 }
 
-export const api = supabase ? supabaseApi : demoApi
+// A deploy missing its Supabase settings: show no sample content and refuse
+// every sign-in.
+const unconfiguredApi = {
+  ...demoApi,
+  async loadSite() {
+    return { projects: [], content: structuredClone(liveDefaults) }
+  },
+  async getSession() {
+    return null
+  },
+  async signIn() {
+    throw new Error('The admin is not connected to its database yet.')
+  },
+}
+
+export const api = supabase ? supabaseApi : isDemo ? demoApi : unconfiguredApi
+
+// What the site shows before content loads, or if loading fails.
+export const initialContent = isDemo ? defaultContent : liveDefaults
