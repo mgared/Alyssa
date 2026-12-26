@@ -30,10 +30,6 @@ export const defaultContent = {
   },
 }
 
-// Launch switch. While false, visitors see a "coming soon" page and only a
-// signed-in admin sees the full site. Set to true and push to go live.
-export const launched = false
-
 export const instagramUrl = (handle) => `https://www.instagram.com/${handle}/`
 
 // Portfolio projects. `slug` becomes the URL: /portfolio/<slug>

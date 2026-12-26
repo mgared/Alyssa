@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api, arrivedFromPasswordReset, isDemo, isUnconfigured } from '../lib/api'
+import { api, arrivedFromPasswordReset, isDemo } from '../lib/api'
 import { Monogram } from '../components/Logo'
 import Login from './Login'
 import SetPassword from './SetPassword'
@@ -26,8 +26,7 @@ export default function AdminPage() {
   }, [])
 
   let body
-  if (isUnconfigured) body = <NotConnected />
-  else if (session === undefined) body = <p className="adm-muted">Loading…</p>
+  if (session === undefined) body = <p className="adm-muted">Loading…</p>
   else if (recovering && session) body = <SetPassword onDone={() => setRecovering(false)} />
   else if (!session) body = <Login />
   else body = <Dashboard />
@@ -57,18 +56,6 @@ export default function AdminPage() {
       )}
 
       <div className="adm-body">{body}</div>
-    </div>
-  )
-}
-
-function NotConnected() {
-  return (
-    <div className="adm-card adm-auth">
-      <h1 className="adm-title">Admin not connected</h1>
-      <p>
-        This copy of the site is missing its Supabase settings, so signing in is turned off. Add
-        VITE_SUPABASE_URL and VITE_SUPABASE_KEY in the hosting settings and redeploy.
-      </p>
     </div>
   )
 }
